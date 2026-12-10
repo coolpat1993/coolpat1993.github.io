@@ -1,0 +1,53 @@
+export const VIEW_STATES = {
+  START: "START",
+  HOW_TO_PLAY: "HOW_TO_PLAY",
+  GAME: "GAME",
+  FINISH: "FINISH"
+};
+
+export const LETTER_KEYS = [
+  "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N",
+  "O", "P", "R", "S", "T", "U", "QV", "W", "Y", "XZ"
+];
+
+export const NUMBER_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+
+
+export const FAST_POINT_WINDOW_DURATIONS_MS = [
+  900, 1105, 1280, 1325, 1330, 1330, 1325, 1280, 1105, 900
+];
+export const QUESTION_DURATION_MS = FAST_POINT_WINDOW_DURATIONS_MS.reduce(
+  (sum, durationMs) => sum + durationMs,
+  0
+);
+
+export const MAX_FAST_POINTS = 10;
+export const RESULT_DELAY_MS = 4500;
+export const PRE_REVEAL_DELAY_MS = 400;
+export const CHARACTER_REVEAL_INTERVAL_MS = 45;
+export const COMMA_PAUSE_MS = 300;
+export const PERIOD_PAUSE_MS = 400;
+export const QUESTION_TIMER_BONUS_TIMER = {
+  L: 1000,
+  M: 1000,
+  N: 2000,
+  S: 3000,
+};
+
+export const QUESTION_TYPE_LABELS = {
+  L: "Letters",
+  M: "Multiple Choice",
+  N: "Numbers",
+  S: "Sequence"
+};
+export const QUESTION_TYPE_LABEL_DURATION_MS = 1000;
+export const LONG_PRESS_MS = 450;
+export const TIMER_FULLSCREEN_HOLD_MS = 500;
+export const PLAYER_UNID_STORAGE_KEY = "speedQuizzingPlayerUnid";
+export const GAME_PROGRESS_STORAGE_KEY_PREFIX = "speedQuizzingProgress";
+
+export const IS_DEV_MODE =
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1" ||
+  window.location.hostname.startsWith("192.168.");
+

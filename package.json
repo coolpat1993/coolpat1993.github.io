@@ -1,0 +1,15 @@
+{
+  "name": "coolpat1993-github-io",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build and obfuscation pipeline for static distribution output",
+  "scripts": {
+    "build": "node scripts/build-distribution.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.0"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^5.4.1"
+  }
+}
