@@ -18,6 +18,52 @@
   const MAX_CHOICE_OPTIONS = ANSWER_CODES.length;
   const REGIONS = ["gb", "us"];
   const DEFAULT_REGION = "gb";
+  const CATEGORY_NAMES = {
+    "1": "Film 2020 to now",
+    "2": "Geography Rest of world",
+    "3": "Retail",
+    "5": "Universe/Planet Earth",
+    "6": "Technology/Gaming",
+    "7": "Film 1990 to 2019",
+    "8": "Trivia Female",
+    "11": "Sequence Music",
+    "12": "Religion and Mythology",
+    "13": "TV 1990 - 2004",
+    "15": "Language",
+    "17": "Science Chemistry",
+    "20": "Sport Solo and Athletic",
+    "21": "History1",
+    "22": "Year multiple categories",
+    "23": "Youtubers / TikTok famous etc",
+    "24": "People",
+    "26": "Geography Cities Islands Flags",
+    "27": "Sport football",
+    "28": "Trivia No Gender",
+    "31": "Sequence Film and TV",
+    "32": "Animals",
+    "33": "Science Physics",
+    "35": "Sport-Team",
+    "36": "Film Pre 1990",
+    "37": "Politics",
+    "38": "Sequence History Art Literature",
+    "40": "Music 2020 to now",
+    "41": "Geography Europe",
+    "42": "TV Pre 1990",
+    "43": "Food",
+    "45": "Biology",
+    "46": "History2",
+    "47": "Music Pre 1990",
+    "51": "Sequence Sport",
+    "52": "TV 2005 to now",
+    "53": "Trivia Male",
+    "55": "Music 1990 to 2019",
+    "56": "Drink",
+    "57": "Literature",
+    "58": "Sequence Other",
+    "60": "Words"
+  };
+  const CATEGORY_OPTIONS = Object.entries(CATEGORY_NAMES)
+    .sort(([firstId], [secondId]) => Number(firstId) - Number(secondId));
 
   function createEmptyAltQuestions() {
     return REGIONS.reduce((acc, region) => {
@@ -199,6 +245,11 @@
   function normalizeTypeCode(typeCode) {
     const normalized = String(typeCode || "").trim().toUpperCase();
     return TYPE_CODES.includes(normalized) ? normalized : "L";
+  }
+
+  function getCategoryName(categoryId) {
+    const normalizedId = String(categoryId || "").trim();
+    return normalizedId ? CATEGORY_NAMES[normalizedId] || "Other category" : "-";
   }
 
   function trimTrailingEmptyOptions(options) {
@@ -1256,7 +1307,7 @@
           <div class="alternative-result-meta">Candidate ID: ${escapeHtml(result.id || "-")}</div>
           <p>${escapeHtml(result.q || "No question text")}</p>
           <div class="alternative-result-facts">
-            <div><strong>Category ID:</strong> ${escapeHtml(result.category || "-")}</div>
+            <div><strong>Category:</strong> ${escapeHtml(getCategoryName(result.category))}</div>
             <div><strong>Difficulty:</strong> ${escapeHtml(result.difficulty || "-")}</div>
             <div><strong>Question type:</strong> ${escapeHtml(result.type_code || "-")}</div>
           </div>
@@ -1274,8 +1325,12 @@
       <p class="muted">Search with any combination of filters. The current question stays unchanged until you confirm.</p>
       <div class="alternative-filter-row">
         <div class="card-field">
-          <label for="alternativeCategory">Category ID</label>
-          <input data-search-field="category" id="alternativeCategory" type="number" min="1" value="${escapeAttr(filters.category)}" placeholder="Any category" />
+          <label for="alternativeCategory">Category</label>
+          <select data-search-field="category" id="alternativeCategory">
+            <option value="">Any category</option>
+            ${filters.category && !CATEGORY_NAMES[filters.category] ? `<option value="${escapeAttr(filters.category)}" selected>Other category</option>` : ""}
+            ${CATEGORY_OPTIONS.map(([categoryId, name]) => `<option value="${categoryId}" ${filters.category === categoryId ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}
+          </select>
         </div>
         <div class="card-field">
           <label for="alternativeDifficulty">Difficulty</label>
