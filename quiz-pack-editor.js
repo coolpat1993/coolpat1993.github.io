@@ -1306,11 +1306,6 @@
         <div class="alternative-result">
           <div class="alternative-result-meta">Candidate ID: ${escapeHtml(result.id || "-")}</div>
           <p>${escapeHtml(result.q || "No question text")}</p>
-          <div class="alternative-result-facts">
-            <div><strong>Category:</strong> ${escapeHtml(getCategoryName(result.category))}</div>
-            <div><strong>Difficulty:</strong> ${escapeHtml(result.difficulty || "-")}</div>
-            <div><strong>Question type:</strong> ${escapeHtml(result.type_code || "-")}</div>
-          </div>
           <div><strong>Short answer:</strong> ${escapeHtml(result.short_answer || "-")}</div>
           <div><strong>Long answer:</strong> ${escapeHtml(result.long_answer || "-")}</div>
           ${optionsMarkup}
